@@ -12,10 +12,24 @@ foreach ($featuredProductSlugs as $slug) {
 foreach ($catalogProducts as $catalogProduct) {
     if (!in_array($catalogProduct['slug'], $featuredProductSlugs, true)) $products[] = $catalogProduct;
 }
+$pressFeatures = [
+    ['Hindustan Times', 'assets/web/press/hindustan-times.png', 'https://www.hindustantimes.com/genesis/where-does-heritage-meet-modern-luxury-inside-carat-streets-approach-to-contemporary-fine-jewellery-101796015755232.html'],
+    ['The Wire', 'assets/web/press/the-wire.png', 'https://thewire.in/ptiprnews/where-does-heritage-meet-modern-luxury-inside-carat-streets-approach-to-contemporary-fine-jewellery'],
+    ['The Tribune', 'assets/web/press/the-tribune.png', 'https://www.tribuneindia.com/news/business/where-does-heritage-meet-modern-luxury-inside-carat-streets-approach-to-contemporary-fine-jewellery/'],
+    ['ANI', 'assets/web/press/ani.png', 'https://www.aninews.in/news/business/where-does-heritage-meet-modern-luxury-inside-carat-streets-approach-to-contemporary-fine-jewellery20261128112948/'],
+    ['Press Trust of India', 'assets/web/press/pti.png', 'https://www.ptinews.com/press-release/where-does-heritage-meet-modern-luxury-inside-carat-street-s-approach-to-contemporary-fine-jewellery/4301018'],
+    ['Lokmat Times', 'assets/web/press/lokmat-times.png', 'https://www.lokmattimes.com/business/where-heritage-meets-modern-luxury-inside-carat-streets-approach-to-contemporary-fine-jewellery-a001-w01/'],
+    ['UAE Times', 'assets/web/press/uae-times.png', 'https://www.uaetimes.news/news/where-does-heritage-meet-modern-luxury-inside-carat-streets-approach-to-contemporary-fine-jewellery20261128112942/'],
+    ['Birmingham All News Network', 'assets/web/press/birmingham-all-news-network.png', 'https://www.birminghamallnewsnetwork.com/news/where-does-heritage-meet-modern-luxury-inside-carat-streets-approach-to-contemporary-fine-jewellery20261128112942/'],
+    ['White House News Time', 'assets/web/press/white-house-news-time.png', 'https://www.whitehousenewstime.com/news/where-does-heritage-meet-modern-luxury-inside-carat-streets-approach-to-contemporary-fine-jewellery20261128112942/'],
+    ['Middle East Times', 'assets/web/press/middle-east-times.png', 'https://www.middleeasttimes.news/news/where-does-heritage-meet-modern-luxury-inside-carat-streets-approach-to-contemporary-fine-jewellery20261128112942/'],
+];
 $pageTitle = 'Carat Street | Fine Jewellery';
 $pageDescription = "Timeless jewellery for life's most meaningful moments.";
 $bodyClass = 'home-page';
 $pageStylesAfterResponsive = ['css/home.css'];
+$pageScripts = ['js/press-carousel.js'];
+$pagePreloadImages = array_column($pressFeatures, 1);
 ?>
 <?php require __DIR__ . '/includes/header.php'; ?>
 
@@ -178,6 +192,31 @@ $pageStylesAfterResponsive = ['css/home.css'];
             </div><button class="cave-toggle" type="button" aria-expanded="false" aria-controls="cave-scene"><span>Tap To Reveal</span></button>
         </div>
         */ ?>
+    </section>
+
+    <section class="press-coverage section-pad" aria-labelledby="press-coverage-title" data-press-carousel>
+        <div class="press-coverage-heading">
+            <p class="eyebrow center">Featured On</p>
+            <h2 class="center" id="press-coverage-title">Carat Street in the Spotlight</h2>
+            <p class="press-coverage-subheading">Where Heritage Meets the Headlines.</p>
+            <p class="press-coverage-description">From contemporary fine jewellery to evolving traditions and personal expression, the Carat Street story is finding its place across fashion, lifestyle and design publications. Discover the platforms that have featured our approach to bringing heritage and modern design together.</p>
+        </div>
+        <div class="press-carousel-shell">
+            <button class="press-carousel-arrow press-carousel-arrow-previous" type="button" data-press-previous aria-label="Show previous publication"><span aria-hidden="true">&larr;</span></button>
+            <div class="press-carousel-viewport" data-press-viewport role="region" aria-roledescription="carousel" aria-label="Carat Street press coverage" tabindex="0">
+                <div class="press-carousel-track" data-press-track>
+                    <?php foreach ($pressFeatures as [$publication, $logo, $articleUrl]): ?>
+                        <article class="press-logo-card" data-press-card>
+                            <a href="<?= htmlspecialchars($articleUrl, ENT_QUOTES, 'UTF-8') ?>" target="_blank" rel="noopener noreferrer" aria-label="Read Carat Street coverage on <?= htmlspecialchars($publication, ENT_QUOTES, 'UTF-8') ?> (opens in a new tab)">
+                                <img src="<?= htmlspecialchars($logo, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($publication, ENT_QUOTES, 'UTF-8') ?>" loading="eager" decoding="sync" fetchpriority="high" draggable="false">
+                            </a>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+            <button class="press-carousel-arrow press-carousel-arrow-next" type="button" data-press-next aria-label="Show next publication"><span aria-hidden="true">&rarr;</span></button>
+        </div>
+        <p class="sr-only" data-press-status aria-live="polite"></p>
     </section>
 
     <section class="collection-showcase" id="collection-story">

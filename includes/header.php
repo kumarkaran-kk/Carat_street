@@ -3,6 +3,7 @@ $pageTitle = $pageTitle ?? 'Carat Street | Fine Jewellery';
 $pageDescription = $pageDescription ?? "Timeless jewellery for life's most meaningful moments.";
 $pageStyles = $pageStyles ?? [];
 $pageStylesAfterResponsive = $pageStylesAfterResponsive ?? [];
+$pagePreloadImages = $pagePreloadImages ?? [];
 $bodyClass = $bodyClass ?? '';
 $baseStyleVersion = @filemtime(__DIR__ . '/../css/style.css') ?: 1;
 $responsiveStyleVersion = @filemtime(__DIR__ . '/../css/responsive.css') ?: 1;
@@ -67,6 +68,9 @@ $ogImageAlt = $ogImageAlt ?? 'Carat Street fine jewellery for meaningful moments
     <meta name="twitter:image:alt" content="<?= htmlspecialchars($ogImageAlt, ENT_QUOTES, 'UTF-8') ?>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <?php foreach (array_unique($pagePreloadImages) as $preloadImage): ?>
+        <link rel="preload" as="image" href="<?= htmlspecialchars($preloadImage, ENT_QUOTES, 'UTF-8') ?>">
+    <?php endforeach; ?>
     <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css?v=<?= $baseStyleVersion ?>">
     <?php foreach ($pageStyles as $stylesheet): ?>
