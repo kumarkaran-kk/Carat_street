@@ -33,6 +33,8 @@ if (pressCarousel) {
     let pointerStartX = 0;
     let dragStartTranslate = 0;
     let currentTranslate = 0;
+    let autoScrollTimer = 0;
+    const autoScrollDelay = 4000;
 
     const visibleCount = () => {
       if (window.matchMedia('(max-width: 600px)').matches) return 1;
@@ -104,20 +106,42 @@ if (pressCarousel) {
       transitionTimer = window.setTimeout(finishTransition, 560);
     };
 
-    previousButton?.addEventListener('click', () => moveBy(-1));
-    nextButton?.addEventListener('click', () => moveBy(1));
+    const stopAutoScroll = () => {
+      window.clearTimeout(autoScrollTimer);
+      autoScrollTimer = 0;
+    };
+
+    const scheduleAutoScroll = () => {
+      stopAutoScroll();
+      if (total < 2 || document.hidden || pointerActive) return;
+      autoScrollTimer = window.setTimeout(() => {
+        moveBy(1, false);
+        scheduleAutoScroll();
+      }, autoScrollDelay);
+    };
+
+    previousButton?.addEventListener('click', () => {
+      moveBy(-1);
+      scheduleAutoScroll();
+    });
+    nextButton?.addEventListener('click', () => {
+      moveBy(1);
+      scheduleAutoScroll();
+    });
 
     viewport.addEventListener('keydown', (event) => {
       if (event.target !== viewport) return;
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();
       moveBy(event.key === 'ArrowLeft' ? -1 : 1);
+      scheduleAutoScroll();
     });
 
     viewport.addEventListener('dragstart', (event) => event.preventDefault());
 
     viewport.addEventListener('pointerdown', (event) => {
       if (event.pointerType === 'mouse' && event.button !== 0) return;
+      stopAutoScroll();
       if (animating) finishTransition();
       pointerActive = true;
       dragging = false;
@@ -172,6 +196,7 @@ if (pressCarousel) {
       setTransform(true);
       window.clearTimeout(transitionTimer);
       transitionTimer = window.setTimeout(finishTransition, 560);
+      scheduleAutoScroll();
     };
 
     viewport.addEventListener('pointerup', (event) => endPointer(event));
@@ -187,6 +212,8 @@ if (pressCarousel) {
       if (event.propertyName === 'transform') finishTransition();
     });
 
+    document.addEventListener('visibilitychange', scheduleAutoScroll);
+
     window.addEventListener('resize', () => {
       if (resizeFrame) cancelAnimationFrame(resizeFrame);
       resizeFrame = requestAnimationFrame(() => {
@@ -200,5 +227,6 @@ if (pressCarousel) {
 
     setTransform(false);
     pressCarousel.dataset.pressReady = 'true';
+    scheduleAutoScroll();
   }
 }

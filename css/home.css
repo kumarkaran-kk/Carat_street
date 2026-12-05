@@ -1581,7 +1581,7 @@
   box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  border: 1px solid #ded2c0;
+  /* border: 1px solid #ded2c0; */
   background: rgba(255, 255, 255, .82);
   transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease
 }
@@ -1716,6 +1716,7 @@
 }
 
 @media(prefers-reduced-motion:reduce) {
+
   .home-page .press-carousel-track,
   .home-page .press-logo-card a,
   .home-page .press-logo-card a:before,
